@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+<title>HTBC-X03 | Cục Công tác chính trị - Bộ Công an</title>
+<meta name="theme-color" content="#a30f0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HTBC-X03">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root { --red-ca: #a30f0f; --dark-red: #7a0d0d; --gold-ca: #d4af37; --gray-bg: #f4f4f2; --gray-line: #dcdcd8; }
+* { box-sizing: border-box; }
+body { background: var(--gray-bg); font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #232323; margin: 0; padding-bottom: 60px; }
+.header-ca { background: linear-gradient(135deg, var(--red-ca) 0%, var(--dark-red) 100%); color: #fff; padding: 18px 16px; text-align: center; border-bottom: 4px solid var(--gold-ca); }
+.header-ca h1 { margin: 4px 0; font-weight: 700; }
+.top-nav { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; background: #fff; padding: 12px; border-bottom: 2px solid var(--gold-ca); position: sticky; top: 0; z-index: 100; }
+.top-nav button { padding: 8px 18px; border-radius: 20px; border: 2px solid var(--red-ca); background: #fff; color: var(--red-ca); font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+.top-nav button.active { background: var(--red-ca); color: #fff; }
+.container-app { max-width: 1180px; margin: 0 auto; padding: 18px 14px; }
+.card-section { background: #fff; border: 1px solid var(--gray-line); border-radius: 10px; padding: 18px; margin-bottom: 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+.card-section h2 { color: var(--red-ca); font-size: 1.05rem; border-left: 5px solid var(--gold-ca); padding-left: 10px; margin-top: 0; }
+label { font-weight: 600; font-size: 0.9rem; display: block; margin: 10px 0 4px; }
+input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #c9c9c9; border-radius: 6px; font-size: 0.92rem; background: #fff; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold-ca); border-color: var(--gold-ca); }
+.btn { display: inline-block; padding: 9px 18px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+.btn-primary { background: var(--red-ca); color: #fff; }
+.btn-primary:hover { background: var(--dark-red); }
+.btn-gold { background: var(--gold-ca); color: #4a3600; }
+.btn-secondary { background: #e2e2e2; color: #333; }
+.btn-danger { background: #b91c1c; color: #fff; }
+.btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+.btn-block { width: 100%; }
+.table-wrap { overflow-x: auto; }
+table.data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 700px; }
+table.data-table th, table.data-table td { border: 1px solid var(--gray-line); padding: 6px 8px; text-align: center; }
+table.data-table thead th { background: var(--red-ca); color: #fff; }
+.error-row, .detail-row { background: #fdf6e3; border: 1px solid var(--gold-ca); border-radius: 8px; padding: 12px; margin-bottom: 10px; position: relative; }
+.remove-row-btn { position: absolute; top: 8px; right: 10px; background: none; border: none; color: #b91c1c; font-size: 1.1rem; cursor: pointer; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 12px; margin-bottom: 14px; }
+.stat-box { background: #fff; border-left: 5px solid var(--red-ca); border-radius: 8px; padding: 12px 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+.stat-box.gold { border-left-color: var(--gold-ca); }
+.stat-box .lbl { font-size: 0.78rem; color: #666; font-weight: 700; text-transform: uppercase; }
+.stat-box .val { font-size: 1.6rem; font-weight: 900; color: var(--dark-red); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.tabs button { border: 1px solid var(--red-ca); background: #fff; color: var(--red-ca); border-radius: 20px; padding: 6px 16px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+.tabs button.active { background: var(--red-ca); color: #fff; }
+.msg-box { padding: 10px 14px; border-radius: 8px; margin: 12px 0; font-size: 0.9rem; }
+.msg-success { background: #e0f5e0; color: #1a7a1a; border: 1px solid #b7e0b7; }
+.msg-error { background: #fde0e0; color: #a30f0f; border: 1px solid #f0b7b7; font-weight: 600; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+.subtable th, .subtable td { font-size: 0.78rem; padding: 4px 6px; }
+.hidden { display: none !important; }
+.loading-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: center; justify-content: center; color: #fff; z-index: 999; font-weight: 700; }
+.loading-overlay.show { display: flex; }
+.version-tag { text-align: center; color: #bbb; font-size: 0.72rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loadingOverlay"><div>Đang xử lý...</div></div>
+
+<div class="header-ca">
+  <h1 style="font-size:1.15rem;letter-spacing:1px;">BỘ CÔNG AN</h1>
+  <h1 style="font-size:1.0rem;">CỤC CÔNG TÁC CHÍNH TRỊ</h1>
+  <p style="margin-top:10px;font-weight:700;font-size:0.85rem;line-height:1.5;color:#f4e2b8;">
+    CHƯƠNG TRÌNH HÀNH ĐỘNG SỐ 10/CTR-BCA-X03, NGÀY 12/5/2026 CỦA BỘ CÔNG AN<br>
+    VỀ "TĂNG CƯỜNG SIẾT CHẶT KỶ LUẬT, KỶ CƯƠNG, NÂNG CAO Ý THỨC CHẤP HÀNH ĐIỀU LỆNH CÔNG AN NHÂN DÂN"
+  </p>
+  <p style="margin-top:8px;font-weight:700;">HỆ THỐNG BÁO CÁO KẾT QUẢ THỰC HIỆN HÀNG TUẦN (HTBC-X03)</p>
+</div>
+
+<div class="top-nav">
+  <button id="navReport" class="active" onclick="switchView('report')">📋 ĐƠN VỊ BÁO CÁO</button>
+  <button id="navAdmin" onclick="switchView('admin')">🔒 QUẢN LÝ (ADMIN)</button>
+  <button id="navGuide" onclick="switchView('guide')">📘 HƯỚNG DẪN</button>
+</div>
+
+<div id="globalErrorBox"></div>
+
+<!-- ================= VIEW: ĐƠN VỊ BÁO CÁO ================= -->
+<div id="viewReport" class="container-app">
+
+  <div class="card-section" id="unitSelectBox">
+    <h2>Chọn đơn vị</h2>
+    <label>Tìm nhanh</label>
+    <input type="text" id="unitSearch" placeholder="Gõ để lọc tên/mã đơn vị...">
+    <label>Danh sách đơn vị</label>
+    <select id="unitSelect" size="10" style="height:220px;"></select>
+    <button class="btn btn-primary btn-block" style="margin-top:14px" id="confirmUnitBtn">TIẾP TỤC</button>
+    <div id="unitSelectMsg"></div>
+  </div>
+
+  <div id="appBox" class="hidden">
+    <div class="card-section" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div><strong id="unitNameLabel"></strong><br><span id="weekLabel" style="color:#777;font-size:0.85rem"></span></div>
+      <button class="btn btn-secondary btn-sm" id="changeUnitBtn">Đổi đơn vị</button>
+    </div>
+
+    <div class="card-section">
+      <h2>Thông tin báo cáo</h2>
+      <div class="grid-2">
+        <div><label>Từ ngày (Thứ 5)</label><input type="text" id="repFrom" disabled></div>
+        <div><label>Đến ngày (Thứ 5 tuần sau)</label><input type="text" id="repTo" disabled></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Người báo cáo</label><input type="text" id="reporterName" style="text-transform:uppercase"></div>
+        <div><label>Số điện thoại</label><input type="text" id="reporterPhone" placeholder="0912.345.678"></div>
+      </div>
+      <div id="existingStatusBox"></div>
+    </div>
+
+    <div class="card-section">
+      <h2>PHẦN I. KẾT QUẢ CÔNG TÁC KIỂM TRA ĐIỀU LỆNH, QUÂN SỰ, VÕ THUẬT</h2>
+      <label>Tên kế hoạch kiểm tra</label>
+      <input type="text" id="planName" placeholder='VD: Kế hoạch số 4694/KH-CAT-PX03, ngày 09/6/2026 về kiểm tra điều lệnh CAND quý III/2026'>
+      <div class="grid-2">
+        <div><label>Số, ký hiệu kế hoạch</label><input type="text" id="planNumber"></div>
+        <div><label>Ngày ban hành</label><input type="date" id="planIssueDate"></div>
+      </div>
+      <label>Nội dung kiểm tra</label>
+      <textarea id="planContent" rows="2"></textarea>
+      <label>Thời gian thực hiện</label>
+      <input type="text" id="planPeriod">
+
+      <h3 style="font-size:0.95rem;color:var(--red-ca);margin-top:18px">1. Số lượt kiểm tra</h3>
+      <div class="grid-2">
+        <div><label>Chuyên trách</label><input type="number" id="checksFullTime" min="0" value="0"></div>
+        <div><label>Bán chuyên trách</label><input type="number" id="checksPartTime" min="0" value="0"></div>
+      </div>
+      <p style="font-size:0.85rem">Tổng số lượt kiểm tra: <strong id="checksTotalDisplay">0</strong> (tự động tính)</p>
+
+      <h3 style="font-size:0.95rem;color:var(--red-ca);margin-top:18px">2. Tập thể, cá nhân vi phạm</h3>
+      <div class="grid-2">
+        <div><label>Tập thể (TT)</label><input type="number" id="vTT" min="0" value="0"></div>
+        <div></div>
+      </div>
+      <p style="font-size:0.85rem;font-weight:700">Cá nhân (CN) theo cấp:</p>
+      <div class="table-wrap">
+        <table class="data-table subtable">
+          <thead><tr><th>Cấp Cục</th><th>Cấp phòng</th><th>Cấp đội/cấp xã</th><th>Cán bộ</th></tr></thead>
+          <tbody><tr>
+            <td><input type="number" id="vCapCuc" min="0" value="0"></td>
+            <td><input type="number" id="vCapPhong" min="0" value="0"></td>
+            <td><input type="number" id="vCapDoiXa" min="0" value="0"></td>
+            <td><input type="number" id="vCanBo" min="0" value="0"></td>
+          </tr></tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:0.95rem;color:var(--red-ca);margin-top:18px">3. Lỗi vi phạm</h3>
+      <div id="errorList"></div>
+      <button type="button" class="btn btn-gold btn-sm" id="addErrorBtn">+ THÊM LỖI VI PHẠM</button>
+
+      <h3 style="font-size:0.95rem;color:var(--red-ca);margin-top:18px">4. Hình thức vi phạm</h3>
+      <div class="table-wrap">
+        <table class="data-table subtable">
+          <thead><tr><th></th><th>TT</th><th>CN</th></tr></thead>
+          <tbody id="penaltyTableBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px">
+        <label>Hình thức kỷ luật (số lượng)</label>
+        <input type="number" id="penKyLuat" min="0" value="0" style="max-width:160px">
+      </div>
+
+      <h3 style="font-size:0.95rem;color:var(--red-ca);margin-top:18px">5. Chi tiết người/tập thể vi phạm <span style="font-weight:400;color:#777">(tùy chọn — bỏ trống nếu không có vi phạm)</span></h3>
+      <div id="detailList"></div>
+      <button type="button" class="btn btn-gold btn-sm" id="addDetailBtn">+ THÊM CHI TIẾT VI PHẠM</button>
+    </div>
+
+    <div class="card-section">
+      <h2>PHẦN II. KẾT QUẢ CÔNG TÁC NÊU GƯƠNG CỦA LÃNH ĐẠO, CHỈ HUY</h2>
+      <div class="grid-2">
+        <div><label>1. Số lượt vi phạm Điều lệnh CAND của lãnh đạo, chỉ huy</label><input type="number" id="p2LeaderViolation" min="0" value="0"></div>
+        <div><label>2. Số lượt kiểm tra việc chấp hành Điều lệnh CAND của lãnh đạo, chỉ huy</label><input type="number" id="p2LeaderCheck" min="0" value="0"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>3. Số cuộc giao ban được tổ chức</label><input type="number" id="p2Meeting" min="0" value="0"></div>
+        <div><label>4. Số văn bản về công tác siết chặt kỷ luật, kỷ cương, Điều lệnh, quân sự, võ thuật</label><input type="number" id="p2Document" min="0" value="0"></div>
+      </div>
+      <label>Ghi chú</label>
+      <textarea id="p2Note" rows="2"></textarea>
+    </div>
+
+    <div class="card-section" style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-secondary" id="saveDraftBtn">LƯU NHÁP</button>
+      <button class="btn btn-primary" id="submitBtn">GỬI BÁO CÁO</button>
+    </div>
+
+    <div id="submitResultBox"></div>
+  </div>
+
+  <p style="text-align:center;margin-top:6px;color:#aaa;font-size:0.75rem;letter-spacing:0.3px;">
+    Thượng tá Phạm Anh Dưỡng — Chuyên viên cao cấp, Phòng 6/X03
+  </p>
+</div>
+
+<!-- ================= VIEW: ADMIN ================= -->
+<div id="viewAdmin" class="container-app hidden">
+
+  <div id="pwGate" class="card-section" style="max-width:420px;margin:40px auto;">
+    <h2>Đăng nhập Admin</h2>
+    <label>Mật khẩu quản trị</label>
+    <input type="password" id="pwInput" placeholder="Nhập mật khẩu">
+    <button class="btn btn-primary btn-block" style="margin-top:12px" id="pwLoginBtn">Đăng nhập</button>
+    <div id="pwMsg"></div>
+    <p style="font-size:0.78rem;color:#999;margin-top:10px">
+      Mật khẩu đặt trong biến ADMIN_PASSWORD ở cuối file — mở file bằng Notepad để đổi.
+    </p>
+  </div>
+
+  <div id="mainApp" class="hidden">
+    <div class="card-section" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong>Admin X03</strong>
+      <button class="btn btn-secondary btn-sm" id="adminLogoutBtn">Đăng xuất</button>
+    </div>
+
+    <div class="tabs" id="mainTabs">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="tracking">Đơn vị đã/chưa nộp</button>
+      <button data-tab="reports">Báo cáo tuần</button>
+      <button data-tab="units">Quản lý đơn vị</button>
+      <button data-tab="provinces">Quản lý tỉnh/thành</button>
+      <button data-tab="settings">Cấu hình hệ thống</button>
+      <button data-tab="audit">Audit log</button>
+    </div>
+
+    <div class="tab-panel" id="tab-dashboard">
+      <div class="card-section">
+        <h2>Bộ lọc & tổng hợp theo kỳ</h2>
+        <div class="grid-2">
+          <div><label>Từ ngày</label><input type="date" id="filterFrom"></div>
+          <div><label>Đến ngày</label><input type="date" id="filterTo"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn btn-sm btn-gold" data-quick="period">Kỳ hiện tại (T5→T5)</button>
+          <button class="btn btn-sm btn-gold" data-quick="month">Tháng này</button>
+          <button class="btn btn-sm btn-gold" data-quick="quarter">Quý này</button>
+          <button class="btn btn-sm btn-gold" data-quick="half">6 tháng</button>
+          <button class="btn btn-sm btn-gold" data-quick="year">Năm nay</button>
+          <button class="btn btn-sm btn-primary" id="applyFilterBtn">LỌC / TỔNG HỢP</button>
+        </div>
+      </div>
+      <div class="card-section">
+        <h2>Thống kê chung</h2>
+        <div class="stat-grid" id="statGrid"></div>
+      </div>
+      <div class="card-section">
+        <h2>I. Kết quả công tác kiểm tra (tổng hợp toàn quốc)</h2>
+        <div class="table-wrap"><table class="data-table" id="summaryPart1Table"></table></div>
+      </div>
+      <div class="card-section">
+        <h2>II. Công tác nêu gương (tổng hợp toàn quốc)</h2>
+        <div class="table-wrap"><table class="data-table" id="summaryPart2Table"></table></div>
+      </div>
+      <div class="card-section">
+        <button class="btn btn-primary" id="exportExcelBtn">XUẤT EXCEL</button>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-tracking">
+      <div class="card-section">
+        <h2>Theo dõi đơn vị đã nộp / chưa nộp</h2>
+        <div class="grid-2">
+          <div><label>Tuần (ISO)</label><input type="number" id="trackWeek" min="1" max="53"></div>
+          <div><label>Năm</label><input type="number" id="trackYear"></div>
+        </div>
+        <button class="btn btn-sm btn-primary" id="trackLoadBtn" style="margin-top:8px">Tải danh sách</button>
+        <div class="stat-grid" style="margin-top:14px" id="trackStatGrid"></div>
+      </div>
+      <div class="card-section">
+        <h2>🔴 Đơn vị chưa nộp</h2>
+        <div class="table-wrap"><table class="data-table" id="missingTable"></table></div>
+      </div>
+      <div class="card-section">
+        <h2>🟢 Đơn vị đã nộp</h2>
+        <div class="table-wrap"><table class="data-table" id="submittedTable"></table></div>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-reports">
+      <div class="card-section">
+        <h2>Tra cứu / xóa báo cáo</h2>
+        <div class="grid-2">
+          <div><label>Tuần</label><input type="number" id="repSearchWeek" min="1" max="53"></div>
+          <div><label>Năm</label><input type="number" id="repSearchYear"></div>
+        </div>
+        <button class="btn btn-sm btn-primary" id="repSearchBtn" style="margin-top:8px">Tìm kiếm</button>
+        <div class="table-wrap" style="margin-top:12px"><table class="data-table" id="reportsTable"></table></div>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-units">
+      <div class="card-section">
+        <h2>Kiểm tra danh sách đơn vị</h2>
+        <p>Tổng số đơn vị: <strong id="unitsCount">0</strong></p>
+        <div class="grid-2">
+          <div><label>Mã đơn vị mới</label><input type="text" id="newUnitCode"></div>
+          <div><label>Tên đơn vị mới</label><input type="text" id="newUnitName"></div>
+        </div>
+        <button class="btn btn-sm btn-gold" id="addUnitBtn" style="margin-top:8px">+ Thêm đơn vị</button>
+        <div class="table-wrap" style="margin-top:12px"><table class="data-table" id="unitsTable"></table></div>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-provinces">
+      <div class="card-section">
+        <h2>Quản lý tỉnh/thành phố</h2>
+        <div class="table-wrap"><table class="data-table" id="provincesTable"></table></div>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-settings">
+      <div class="card-section">
+        <h2>Cấu hình hệ thống</h2>
+        <label>Tên chương trình</label><input type="text" id="cfgSystemName">
+        <label>Số chương trình</label><input type="text" id="cfgProgramNumber">
+        <label>Ngày chương trình</label><input type="date" id="cfgProgramDate">
+        <label>Tên nội dung chương trình</label><textarea id="cfgProgramTitle" rows="2"></textarea>
+        <div class="grid-2">
+          <div><label>Mã đơn vị chủ quản</label><input type="text" id="cfgOwnerCode"></div>
+          <div><label>Tên đơn vị chủ quản</label><input type="text" id="cfgOwnerName"></div>
+        </div>
+        <label>Trạng thái hệ thống</label>
+        <select id="cfgStatus"><option value="active">Hoạt động</option><option value="maintenance">Bảo trì</option><option value="closed">Đóng</option></select>
+        <button class="btn btn-primary" id="saveSettingsBtn" style="margin-top:12px">Lưu cấu hình</button>
+        <div id="settingsMsg"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-audit">
+      <div class="card-section">
+        <h2>Nhật ký thao tác (Audit log)</h2>
+        <div class="table-wrap"><table class="data-table" id="auditTable"></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VIEW: HƯỚNG DẪN ================= -->
+<div id="viewGuide" class="container-app hidden">
+  <div class="card-section">
+    <h2>Cách gửi báo cáo</h2>
+    <p>1. Bấm tab "📋 ĐƠN VỊ BÁO CÁO" → gõ vào ô "Tìm nhanh" để lọc, chọn đúng đơn vị mình → bấm "TIẾP TỤC".</p>
+    <p>2. Hệ thống tự hiển thị kỳ báo cáo hiện tại (Thứ 5 tuần này → Thứ 5 tuần sau), không cần tự nhập ngày.</p>
+    <p>3. Điền Người báo cáo, Số điện thoại, và đầy đủ Phần I, Phần II.</p>
+    <p>4. Nếu không có vi phạm, bỏ trống toàn bộ mục "Chi tiết người/tập thể vi phạm".</p>
+    <p>5. Bấm "GỬI BÁO CÁO" — mỗi đơn vị chỉ có 1 báo cáo/kỳ, gửi lại sẽ cập nhật (không tạo trùng).</p>
+  </div>
+  <div class="card-section">
+    <h2>Cài đặt như 1 ứng dụng trên điện thoại</h2>
+    <p><strong>Android (Chrome):</strong> Mở link → menu ⋮ → "Thêm vào Màn hình chính".</p>
+    <p><strong>iPhone/iPad (Safari):</strong> Mở link → nút Chia sẻ → "Thêm vào MH chính".</p>
+  </div>
+  <div class="card-section">
+    <h2>Dành cho Admin</h2>
+    <p>Bấm tab "🔒 QUẢN LÝ (ADMIN)", nhập mật khẩu quản trị để vào Dashboard tổng hợp, theo dõi đơn vị chưa nộp, quản lý danh mục, xuất Excel.</p>
+  </div>
+  <p class="version-tag">Liên hệ hỗ trợ: Cục Công tác chính trị (X03), Bộ Công an.</p>
+</div>
+
+<p class="version-tag">Phiên bản: 2026-08-19-v1 (1 file duy nhất, gộp Đơn vị + Admin + Hướng dẫn)</p>
+
+<script>
+// ============================================================================
+// CẤU HÌNH SUPABASE — gắn thẳng vào code, không cần build/biến môi trường.
+// ============================================================================
+const SUPABASE_URL = 'https://kbgzbnjbitglfvsrbwrs.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtiZ3pibmpiaXRnbGZ2c3Jid3JzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcyMTc4NDUsImV4cCI6MjEwMjc5Mzg0NX0.tv6EUrSsj4hgeTQNmRgNVyxibrJaC42OOOxaXX9d9RM';
+
+let supabase;
+try {
+  if (!window.supabase) throw new Error('Thư viện Supabase chưa tải được từ CDN. Kiểm tra kết nối Internet, thử tắt AdBlock, hoặc tải lại trang (Ctrl+F5).');
+  supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+} catch (e) {
+  document.getElementById('globalErrorBox').innerHTML =
+    '<div class="container-app"><div class="msg-box msg-error">LỖI KHỞI TẠO KẾT NỐI: ' + e.message + '</div></div>';
+}
+
+// ============================================================================
+// TIỆN ÍCH CHUNG
+// ============================================================================
+const $ = (id) => document.getElementById(id);
+const overlay = $('loadingOverlay');
+function showLoading(t) { overlay.querySelector('div').textContent = t || 'Đang xử lý...'; overlay.classList.add('show'); }
+function hideLoading() { overlay.classList.remove('show'); }
+function msg(el, text, type) { el.innerHTML = `<div class="msg-box msg-${type}">${escapeHtml(text)}</div>`; }
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function sanitizeInt(v) { const n = parseInt(v, 10); return (!Number.isFinite(n) || n < 0) ? 0 : n; }
+function formatDate(d) { return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+function toISODateString(d) {
+  const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+function getISOWeek(date) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const week = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return { week, year: d.getUTCFullYear() };
+}
+function getReportingPeriod(refDate) {
+  const d = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
+  const dow = d.getDay() || 7;
+  const diff = (dow - 4 + 7) % 7;
+  const start = new Date(d); start.setDate(d.getDate() - diff);
+  const end = new Date(start); end.setDate(start.getDate() + 7);
+  const { week, year } = getISOWeek(start);
+  return { start, end, week, year };
+}
+function statusLabel(status) {
+  return { draft: '⚪ NHÁP', submitted: '🟢 ĐÃ NỘP', updated: '🟠 ĐÃ CẬP NHẬT', overdue: '🔴 QUÁ HẠN' }[status] || status;
+}
+
+// ============================================================================
+// TAB CHUYỂN ĐỔI TỔNG (Đơn vị báo cáo / Admin / Hướng dẫn)
+// ============================================================================
+function switchView(view) {
+  $('viewReport').classList.toggle('hidden', view !== 'report');
+  $('viewAdmin').classList.toggle('hidden', view !== 'admin');
+  $('viewGuide').classList.toggle('hidden', view !== 'guide');
+  $('navReport').classList.toggle('active', view === 'report');
+  $('navAdmin').classList.toggle('active', view === 'admin');
+  $('navGuide').classList.toggle('active', view === 'guide');
+}
+
+// ============================================================================
+// ================  PHẦN 1: ĐƠN VỊ GỬI BÁO CÁO  =============================
+// ============================================================================
+let allUnits = [];
+let currentUnit = null;
+let currentPeriod = null;
+let existingReportId = null;
+let existingPart1Id = null;
+
+const PENALTY_LABELS = [
+  ['phe_binh', 'Phê bình'],
+  ['ha_1_bac_danh_hieu_nam', 'Hạ một bậc danh hiệu thi đua năm'],
+  ['ha_2_bac_danh_hieu_nam', 'Hạ hai bậc danh hiệu thi đua năm'],
+  ['ha_1_bac_xep_loai_nam', 'Hạ một bậc xếp loại trong năm'],
+  ['ha_2_bac_xep_loai_nam', 'Hạ hai bậc xếp loại thi đua trong năm'],
+];
+
+function renderPenaltyTable() {
+  $('penaltyTableBody').innerHTML = PENALTY_LABELS.map(([key, label]) => `
+    <tr><td style="text-align:left">${escapeHtml(label)}</td>
+      <td><input type="number" min="0" value="0" id="pen_${key}_TT"></td>
+      <td><input type="number" min="0" value="0" id="pen_${key}_CN"></td></tr>`).join('');
+}
+
+async function loadUnitList() {
+  try {
+    const { data, error } = await supabase.from('units')
+      .select('*, provinces(province_name)').eq('active', true).eq('is_owner', false)
+      .order('unit_type').order('sort_order');
+    if (error) {
+      msg($('unitSelectMsg'), 'Lỗi tải danh sách đơn vị: ' + error.message + ' (mã: ' + (error.code||'?') + ')', 'error');
+      return;
+    }
+    allUnits = data || [];
+    if (allUnits.length === 0) { msg($('unitSelectMsg'), 'Database trả về 0 đơn vị. Kiểm tra lại đã chạy đủ file seed dữ liệu chưa, và đã "Expose" bảng units qua Data API chưa.', 'error'); }
+    renderUnitOptions(allUnits);
+  } catch (e) {
+    msg($('unitSelectMsg'), 'LỖI KẾT NỐI: ' + (e.message || e), 'error');
+    console.error(e);
+  }
+}
+function renderUnitOptions(list) {
+  $('unitSelect').innerHTML = list.map(u => `<option value="${u.unit_id}">${escapeHtml(u.unit_name)} (${escapeHtml(u.unit_code)})</option>`).join('');
+}
+$('unitSearch').addEventListener('input', () => {
+  const q = $('unitSearch').value.trim().toLowerCase();
+  const filtered = !q ? allUnits : allUnits.filter(u => u.unit_name.toLowerCase().includes(q) || u.unit_code.toLowerCase().includes(q));
+  renderUnitOptions(filtered);
+});
+
+async function confirmUnit() {
+  const unitId = $('unitSelect').value;
+  if (!unitId) { msg($('unitSelectMsg'), 'Vui lòng chọn 1 đơn vị.', 'error'); return; }
+  currentUnit = allUnits.find(u => u.unit_id === unitId);
+  $('unitSelectBox').classList.add('hidden');
+  $('appBox').classList.remove('hidden');
+  $('unitNameLabel').textContent = `${currentUnit.unit_name} (${currentUnit.unit_code})`;
+  setupPeriod();
+  await loadExistingReport();
+}
+$('confirmUnitBtn').onclick = confirmUnit;
+$('changeUnitBtn').onclick = () => {
+  $('appBox').classList.add('hidden');
+  $('unitSelectBox').classList.remove('hidden');
+  currentUnit = null; existingReportId = null; existingPart1Id = null;
+};
+
+function setupPeriod() {
+  currentPeriod = getReportingPeriod(new Date());
+  $('repFrom').value = formatDate(currentPeriod.start);
+  $('repTo').value = formatDate(currentPeriod.end);
+  $('weekLabel').textContent = `TUẦN ${String(currentPeriod.week).padStart(2,'0')}/${currentPeriod.year} — Từ ${formatDate(currentPeriod.start)} (Thứ 5) đến ${formatDate(currentPeriod.end)} (Thứ 5 tuần sau)`;
+}
+
+function addErrorRow(data) {
+  data = data || {};
+  const wrap = document.createElement('div');
+  wrap.className = 'error-row';
+  wrap.innerHTML = `
+    <button type="button" class="remove-row-btn" data-remove>&times;</button>
+    <div class="grid-2">
+      <div><label>Tên lỗi</label><input type="text" class="err_name" value="${escapeHtml(data.error_name||'')}"></div>
+      <div><label>Số lượng</label><input type="number" min="0" class="err_qty" value="${data.quantity||0}"></div>
+    </div>
+    <label>Nội dung lỗi</label><textarea class="err_content" rows="2">${escapeHtml(data.error_content||'')}</textarea>
+    <div class="grid-2">
+      <div><label>Đối tượng</label><select class="err_subject">
+        <option value="">--</option><option value="TT" ${data.violation_subject==='TT'?'selected':''}>Tập thể (TT)</option>
+        <option value="CN" ${data.violation_subject==='CN'?'selected':''}>Cá nhân (CN)</option></select></div>
+      <div><label>Cấp</label><select class="err_level">
+        <option value="">--</option><option value="cap_cuc" ${data.subject_level==='cap_cuc'?'selected':''}>Cấp Cục</option>
+        <option value="cap_phong" ${data.subject_level==='cap_phong'?'selected':''}>Cấp phòng</option>
+        <option value="cap_doi_xa" ${data.subject_level==='cap_doi_xa'?'selected':''}>Cấp đội/cấp xã</option>
+        <option value="can_bo" ${data.subject_level==='can_bo'?'selected':''}>Cán bộ</option></select></div>
+    </div>
+    <label>Ghi chú</label><input type="text" class="err_note" value="${escapeHtml(data.note||'')}">`;
+  wrap.querySelector('[data-remove]').onclick = () => wrap.remove();
+  $('errorList').appendChild(wrap);
+}
+function addDetailRow(data) {
+  data = data || {};
+  const wrap = document.createElement('div');
+  wrap.className = 'detail-row';
+  wrap.innerHTML = `
+    <button type="button" class="remove-row-btn" data-remove>&times;</button>
+    <div class="grid-2">
+      <div><label>Tập thể/cá nhân</label><select class="det_type">
+        <option value="TT" ${data.subject_type==='TT'?'selected':''}>Tập thể</option>
+        <option value="CN" ${data.subject_type!=='TT'?'selected':''}>Cá nhân</option></select></div>
+      <div><label>Họ tên/tên tập thể</label><input type="text" class="det_name" value="${escapeHtml(data.full_name||'')}"></div>
+    </div>
+    <div class="grid-2">
+      <div><label>Cấp</label><input type="text" class="det_level" value="${escapeHtml(data.level||'')}"></div>
+      <div><label>Chức vụ</label><input type="text" class="det_position" value="${escapeHtml(data.position||'')}"></div>
+    </div>
+    <label>Đơn vị</label><input type="text" class="det_unit" value="${escapeHtml(data.unit_name||'')}">
+    <label>Nội dung vi phạm</label><textarea class="det_content" rows="2">${escapeHtml(data.violation_content||'')}</textarea>
+    <label>Hình thức xử lý</label><input type="text" class="det_handling" value="${escapeHtml(data.handling_form||'')}">
+    <label>Ghi chú</label><input type="text" class="det_note" value="${escapeHtml(data.note||'')}">`;
+  wrap.querySelector('[data-remove]').onclick = () => wrap.remove();
+  $('detailList').appendChild(wrap);
+}
+$('addErrorBtn').onclick = () => addErrorRow();
+$('addDetailBtn').onclick = () => addDetailRow();
+
+function updateChecksTotal() {
+  $('checksTotalDisplay').textContent = sanitizeInt($('checksFullTime').value) + sanitizeInt($('checksPartTime').value);
+}
+$('checksFullTime').addEventListener('input', updateChecksTotal);
+$('checksPartTime').addEventListener('input', updateChecksTotal);
+
+async function loadExistingReport() {
+  const { week, year } = currentPeriod;
+  const { data: report, error } = await supabase.from('reports').select('*')
+    .eq('unit_id', currentUnit.unit_id).eq('reporting_week', week).eq('reporting_year', year).maybeSingle();
+  const statusBox = $('existingStatusBox');
+  if (error) { console.error(error); return; }
+  if (!report) {
+    existingReportId = null; existingPart1Id = null;
+    statusBox.innerHTML = '<div class="msg-box msg-error">Chưa có báo cáo cho kỳ này — điền và bấm GỬI BÁO CÁO.</div>';
+    resetFormFields();
+    return;
+  }
+  existingReportId = report.report_id;
+  statusBox.innerHTML = `<div class="msg-box msg-success">Đã có báo cáo (${statusLabel(report.status)}) — mã ${escapeHtml(report.report_code)}. Chỉnh sửa và bấm GỬI để cập nhật.</div>`;
+  $('reporterName').value = report.reporter_name || '';
+  $('reporterPhone').value = report.reporter_phone || '';
+
+  const { data: p1 } = await supabase.from('report_part1').select('*').eq('report_id', report.report_id).maybeSingle();
+  if (p1) {
+    existingPart1Id = p1.part1_id;
+    $('planName').value = p1.plan_name || ''; $('planNumber').value = p1.plan_number || '';
+    $('planIssueDate').value = p1.plan_issue_date || ''; $('planContent').value = p1.plan_content || '';
+    $('planPeriod').value = p1.plan_period || '';
+    $('checksFullTime').value = p1.checks_full_time || 0; $('checksPartTime').value = p1.checks_part_time || 0;
+    updateChecksTotal();
+
+    const { data: subs } = await supabase.from('report_part1_violation_subjects').select('*').eq('part1_id', p1.part1_id);
+    (subs||[]).forEach(s => {
+      if (s.violation_subject === 'TT') $('vTT').value = s.quantity;
+      else if (s.subject_level === 'cap_cuc') $('vCapCuc').value = s.quantity;
+      else if (s.subject_level === 'cap_phong') $('vCapPhong').value = s.quantity;
+      else if (s.subject_level === 'cap_doi_xa') $('vCapDoiXa').value = s.quantity;
+      else if (s.subject_level === 'can_bo') $('vCanBo').value = s.quantity;
+    });
+    const { data: errs } = await supabase.from('report_part1_errors').select('*').eq('part1_id', p1.part1_id);
+    $('errorList').innerHTML = ''; (errs||[]).forEach(addErrorRow);
+    const { data: pens } = await supabase.from('report_part1_penalties').select('*').eq('part1_id', p1.part1_id);
+    (pens||[]).forEach(p => {
+      if (p.penalty_type === 'hinh_thuc_ky_luat') { $('penKyLuat').value = p.quantity; return; }
+      const el = $(`pen_${p.penalty_type}_${p.violation_subject}`);
+      if (el) el.value = p.quantity;
+    });
+    const { data: details } = await supabase.from('report_part1_detail').select('*').eq('part1_id', p1.part1_id);
+    $('detailList').innerHTML = ''; (details||[]).forEach(addDetailRow);
+  }
+  const { data: p2 } = await supabase.from('report_part2').select('*').eq('report_id', report.report_id).maybeSingle();
+  if (p2) {
+    $('p2LeaderViolation').value = p2.leader_violation_count || 0;
+    $('p2LeaderCheck').value = p2.leader_check_count || 0;
+    $('p2Meeting').value = p2.meeting_count || 0;
+    $('p2Document').value = p2.document_count || 0;
+    $('p2Note').value = p2.note || '';
+  }
+}
+
+function resetFormFields() {
+  ['planName','planNumber','planIssueDate','planContent','planPeriod'].forEach(id => $(id).value = '');
+  ['checksFullTime','checksPartTime','vTT','vCapCuc','vCapPhong','vCapDoiXa','vCanBo','penKyLuat',
+   'p2LeaderViolation','p2LeaderCheck','p2Meeting','p2Document'].forEach(id => $(id).value = 0);
+  $('p2Note').value = ''; $('reporterName').value = ''; $('reporterPhone').value = '';
+  $('errorList').innerHTML = ''; $('detailList').innerHTML = '';
+  updateChecksTotal();
+}
+function collectErrorRows() {
+  return [...$('errorList').children].map(row => ({
+    error_name: row.querySelector('.err_name').value.trim(),
+    error_content: row.querySelector('.err_content').value.trim(),
+    quantity: sanitizeInt(row.querySelector('.err_qty').value),
+    violation_subject: row.querySelector('.err_subject').value || null,
+    subject_level: row.querySelector('.err_level').value || null,
+    note: row.querySelector('.err_note').value.trim(),
+  })).filter(e => e.error_name.length > 0);
+}
+function collectDetailRows() {
+  return [...$('detailList').children].map(row => ({
+    subject_type: row.querySelector('.det_type').value,
+    full_name: row.querySelector('.det_name').value.trim(),
+    level: row.querySelector('.det_level').value.trim(),
+    position: row.querySelector('.det_position').value.trim(),
+    unit_name: row.querySelector('.det_unit').value.trim(),
+    violation_content: row.querySelector('.det_content').value.trim(),
+    handling_form: row.querySelector('.det_handling').value.trim(),
+    note: row.querySelector('.det_note').value.trim(),
+  })).filter(d => d.full_name.length > 0);
+}
+
+async function submitReport(status) {
+  const reporterName = $('reporterName').value.trim().toUpperCase();
+  const reporterPhone = $('reporterPhone').value.trim();
+  const resultBox = $('submitResultBox');
+  if (!reporterName || !reporterPhone) { msg(resultBox, 'Vui lòng nhập Người báo cáo và Số điện thoại.', 'error'); return; }
+  if (!/^[0-9.+ ]{8,15}$/.test(reporterPhone)) { msg(resultBox, 'Số điện thoại không hợp lệ.', 'error'); return; }
+
+  showLoading('Đang gửi báo cáo...');
+  try {
+    const { week, year, start, end } = currentPeriod;
+    const reportPayload = {
+      reporting_year: year, reporting_week: week,
+      week_start_date: toISODateString(start), week_end_date: toISODateString(end),
+      province_id: currentUnit.province_id || null, unit_id: currentUnit.unit_id,
+      reporter_name: reporterName, reporter_phone: reporterPhone,
+      status, submitted_at: status === 'draft' ? null : new Date().toISOString(),
+    };
+    let reportId = existingReportId;
+    if (reportId) {
+      reportPayload.status = status === 'draft' ? 'draft' : 'updated';
+      const { error } = await supabase.from('reports').update(reportPayload).eq('report_id', reportId);
+      if (error) throw error;
+    } else {
+      const { data, error } = await supabase.from('reports').insert(reportPayload).select().single();
+      if (error) throw error;
+      reportId = data.report_id;
+    }
+    const part1Payload = {
+      report_id: reportId, plan_name: $('planName').value.trim(), plan_number: $('planNumber').value.trim(),
+      plan_issue_date: $('planIssueDate').value || null, plan_content: $('planContent').value.trim(),
+      plan_period: $('planPeriod').value.trim(),
+      checks_full_time: sanitizeInt($('checksFullTime').value), checks_part_time: sanitizeInt($('checksPartTime').value),
+    };
+    let part1Id = existingPart1Id;
+    if (part1Id) {
+      const { error } = await supabase.from('report_part1').update(part1Payload).eq('part1_id', part1Id);
+      if (error) throw error;
+    } else {
+      const { data, error } = await supabase.from('report_part1').insert(part1Payload).select().single();
+      if (error) throw error;
+      part1Id = data.part1_id;
+    }
+    await supabase.from('report_part1_violation_subjects').delete().eq('part1_id', part1Id);
+    const subjRows = [
+      { part1_id: part1Id, violation_subject: 'TT', subject_level: null, quantity: sanitizeInt($('vTT').value) },
+      { part1_id: part1Id, violation_subject: 'CN', subject_level: 'cap_cuc', quantity: sanitizeInt($('vCapCuc').value) },
+      { part1_id: part1Id, violation_subject: 'CN', subject_level: 'cap_phong', quantity: sanitizeInt($('vCapPhong').value) },
+      { part1_id: part1Id, violation_subject: 'CN', subject_level: 'cap_doi_xa', quantity: sanitizeInt($('vCapDoiXa').value) },
+      { part1_id: part1Id, violation_subject: 'CN', subject_level: 'can_bo', quantity: sanitizeInt($('vCanBo').value) },
+    ];
+    { const { error } = await supabase.from('report_part1_violation_subjects').insert(subjRows); if (error) throw error; }
+    await supabase.from('report_part1_errors').delete().eq('part1_id', part1Id);
+    const errRows = collectErrorRows().map(e => Object.assign({}, e, { part1_id: part1Id }));
+    if (errRows.length) { const { error } = await supabase.from('report_part1_errors').insert(errRows); if (error) throw error; }
+    await supabase.from('report_part1_penalties').delete().eq('part1_id', part1Id);
+    const penRows = [];
+    PENALTY_LABELS.forEach(([key]) => {
+      penRows.push({ part1_id: part1Id, penalty_type: key, violation_subject: 'TT', quantity: sanitizeInt($(`pen_${key}_TT`).value) });
+      penRows.push({ part1_id: part1Id, penalty_type: key, violation_subject: 'CN', quantity: sanitizeInt($(`pen_${key}_CN`).value) });
+    });
+    penRows.push({ part1_id: part1Id, penalty_type: 'hinh_thuc_ky_luat', violation_subject: null, quantity: sanitizeInt($('penKyLuat').value) });
+    { const { error } = await supabase.from('report_part1_penalties').insert(penRows); if (error) throw error; }
+    await supabase.from('report_part1_detail').delete().eq('part1_id', part1Id);
+    const detailRows = collectDetailRows().map(d => Object.assign({}, d, { part1_id: part1Id }));
+    if (detailRows.length) { const { error } = await supabase.from('report_part1_detail').insert(detailRows); if (error) throw error; }
+
+    const part2Payload = {
+      report_id: reportId,
+      leader_violation_count: sanitizeInt($('p2LeaderViolation').value),
+      leader_check_count: sanitizeInt($('p2LeaderCheck').value),
+      meeting_count: sanitizeInt($('p2Meeting').value),
+      document_count: sanitizeInt($('p2Document').value),
+      note: $('p2Note').value.trim(),
+    };
+    const { data: existingP2 } = await supabase.from('report_part2').select('part2_id').eq('report_id', reportId).maybeSingle();
+    if (existingP2) {
+      const { error } = await supabase.from('report_part2').update(part2Payload).eq('part2_id', existingP2.part2_id);
+      if (error) throw error;
+    } else {
+      const { error } = await supabase.from('report_part2').insert(part2Payload);
+      if (error) throw error;
+    }
+    existingReportId = reportId; existingPart1Id = part1Id;
+    hideLoading();
+    msg(resultBox, `ĐÃ GỬI BÁO CÁO THÀNH CÔNG — Đơn vị: ${currentUnit.unit_name} — Tuần ${week}/${year} — Trạng thái: ${status === 'draft' ? 'Nháp' : 'Đã nộp'}`, 'success');
+    loadExistingReport();
+  } catch (e) {
+    hideLoading(); console.error(e);
+    msg(resultBox, 'Lỗi khi gửi báo cáo: ' + (e.message || e), 'error');
+  }
+}
+$('saveDraftBtn').onclick = () => submitReport('draft');
+$('submitBtn').onclick = () => submitReport('submitted');
+
+renderPenaltyTable();
+if (supabase) { loadUnitList(); }
+
+// ============================================================================
+// ================  PHẦN 2: ADMIN  ===========================================
+// ============================================================================
+const ADMIN_PASSWORD = 'admin123';
+let unitsCache = [];
+let provincesCache = [];
+
+function checkPassword() {
+  const pw = $('pwInput').value;
+  if (pw === ADMIN_PASSWORD) {
+    sessionStorage.setItem('htbc_admin_ok', '1');
+    showAdminApp();
+  } else {
+    msg($('pwMsg'), 'Sai mật khẩu.', 'error');
+  }
+}
+function showAdminApp() {
+  $('pwGate').classList.add('hidden');
+  $('mainApp').classList.remove('hidden');
+  initAdminApp();
+}
+$('pwLoginBtn').onclick = checkPassword;
+$('pwInput').addEventListener('keyup', function(e){ if (e.key === 'Enter') checkPassword(); });
+$('adminLogoutBtn').onclick = function() {
+  sessionStorage.removeItem('htbc_admin_ok');
+  $('mainApp').classList.add('hidden');
+  $('pwGate').classList.remove('hidden');
+  $('pwInput').value = '';
+};
+
+document.querySelectorAll('#mainTabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#mainTabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('#viewAdmin .tab-panel').forEach(p => p.classList.add('hidden'));
+    btn.classList.add('active');
+    $('tab-' + btn.dataset.tab).classList.remove('hidden');
+    if (btn.dataset.tab === 'units') renderUnitsTable();
+    if (btn.dataset.tab === 'provinces') renderProvincesTable();
+    if (btn.dataset.tab === 'audit') loadAudit();
+  };
+});
+
+function showTopError(text) {
+  const box = document.createElement('div');
+  box.className = 'msg-box msg-error';
+  box.textContent = text;
+  $('mainApp').insertBefore(box, $('mainApp').firstChild);
+}
+
+async function loadUnitsAndProvinces() {
+  const { data: units, error: e1 } = await supabase.from('units').select('*').order('sort_order');
+  if (e1) showTopError('Lỗi tải đơn vị: ' + e1.message + ' (mã: ' + (e1.code||'?') + ')');
+  unitsCache = units || [];
+  const { data: provs, error: e2 } = await supabase.from('provinces').select('*').order('sort_order');
+  if (e2) showTopError('Lỗi tải tỉnh/thành: ' + e2.message + ' (mã: ' + (e2.code||'?') + ')');
+  provincesCache = provs || [];
+}
+
+function setQuickFilter(kind) {
+  const now = new Date();
+  let from, to;
+  if (kind === 'period') { const p = getReportingPeriod(now); from = p.start; to = p.end; }
+  else if (kind === 'month') { from = new Date(now.getFullYear(), now.getMonth(), 1); to = new Date(now.getFullYear(), now.getMonth()+1, 0); }
+  else if (kind === 'quarter') { const q = Math.floor(now.getMonth()/3); from = new Date(now.getFullYear(), q*3, 1); to = new Date(now.getFullYear(), q*3+3, 0); }
+  else if (kind === 'half') { const h = now.getMonth() < 6 ? 0 : 6; from = new Date(now.getFullYear(), h, 1); to = new Date(now.getFullYear(), h+6, 0); }
+  else if (kind === 'year') { from = new Date(now.getFullYear(), 0, 1); to = new Date(now.getFullYear(), 11, 31); }
+  $('filterFrom').value = toISODateString(from);
+  $('filterTo').value = toISODateString(to);
+}
+document.querySelectorAll('[data-quick]').forEach(btn => {
+  btn.addEventListener('click', () => { setQuickFilter(btn.dataset.quick); loadDashboard(); });
+});
+
+async function loadDashboard() {
+  const from = $('filterFrom').value, to = $('filterTo').value;
+  if (!from || !to) return;
+  showLoading('Đang tổng hợp...');
+  const { data: sum, error } = await supabase.rpc('get_summary_period', { p_from: from, p_to: to });
+  const { data: units } = await supabase.from('units').select('unit_id').eq('active', true).eq('is_owner', false);
+  const { data: reportsInRange } = await supabase.from('reports').select('unit_id').gte('week_start_date', from).lte('week_end_date', to);
+  hideLoading();
+  if (error) { showTopError('Lỗi tổng hợp Dashboard: ' + error.message + ' (mã: ' + (error.code||'?') + ')'); return; }
+  const s = (sum && sum[0]) || {};
+  const totalUnits = (units || []).length;
+  const submittedUnits = new Set((reportsInRange||[]).map(r => r.unit_id)).size;
+  const rate = totalUnits ? Math.round((submittedUnits/totalUnits)*100) : 0;
+
+  $('statGrid').innerHTML = [
+    ['TỔNG SỐ ĐƠN VỊ', totalUnits], ['ĐÃ NỘP', submittedUnits], ['CHƯA NỘP', totalUnits - submittedUnits],
+    ['TỶ LỆ HOÀN THÀNH', rate + '%'], ['TỔNG LƯỢT KIỂM TRA', s.checks_total || 0],
+    ['TỔNG SỐ VI PHẠM', (Number(s.violation_tt||0) + Number(s.violation_cn||0))],
+    ['VI PHẠM LÃNH ĐẠO, CHỈ HUY', s.leader_violation_count || 0], ['KIỂM TRA LÃNH ĐẠO, CHỈ HUY', s.leader_check_count || 0],
+    ['SỐ CUỘC GIAO BAN', s.meeting_count || 0], ['SỐ VĂN BẢN', s.document_count || 0],
+  ].map(([lbl,val]) => `<div class="stat-box gold"><div class="lbl">${lbl}</div><div class="val">${val}</div></div>`).join('');
+
+  $('summaryPart1Table').innerHTML = `
+    <thead><tr><th>Chỉ tiêu</th><th>Giá trị</th></tr></thead>
+    <tbody>
+      <tr><td>Số lượt kiểm tra - Chuyên trách</td><td>${s.checks_full_time||0}</td></tr>
+      <tr><td>Số lượt kiểm tra - Bán chuyên trách</td><td>${s.checks_part_time||0}</td></tr>
+      <tr><td>Tổng số lượt kiểm tra</td><td>${s.checks_total||0}</td></tr>
+      <tr><td>Vi phạm - Tập thể (TT)</td><td>${s.violation_tt||0}</td></tr>
+      <tr><td>Vi phạm - Cá nhân (CN)</td><td>${s.violation_cn||0}</td></tr>
+      <tr><td>&nbsp;&nbsp;Cấp Cục</td><td>${s.violation_cap_cuc||0}</td></tr>
+      <tr><td>&nbsp;&nbsp;Cấp phòng</td><td>${s.violation_cap_phong||0}</td></tr>
+      <tr><td>&nbsp;&nbsp;Cấp đội/cấp xã</td><td>${s.violation_cap_doi_xa||0}</td></tr>
+      <tr><td>&nbsp;&nbsp;Cán bộ</td><td>${s.violation_can_bo||0}</td></tr>
+      <tr><td>Phê bình - TT / CN</td><td>${s.phe_binh_tt||0} / ${s.phe_binh_cn||0}</td></tr>
+      <tr><td>Hạ 1 bậc danh hiệu TĐ năm - TT / CN</td><td>${s.ha1_danh_hieu_tt||0} / ${s.ha1_danh_hieu_cn||0}</td></tr>
+      <tr><td>Hạ 2 bậc danh hiệu TĐ năm - TT / CN</td><td>${s.ha2_danh_hieu_tt||0} / ${s.ha2_danh_hieu_cn||0}</td></tr>
+      <tr><td>Hạ 1 bậc xếp loại trong năm - TT / CN</td><td>${s.ha1_xeploai_tt||0} / ${s.ha1_xeploai_cn||0}</td></tr>
+      <tr><td>Hạ 2 bậc xếp loại TĐ trong năm - TT / CN</td><td>${s.ha2_xeploai_tt||0} / ${s.ha2_xeploai_cn||0}</td></tr>
+      <tr><td>Hình thức kỷ luật</td><td>${s.hinh_thuc_ky_luat||0}</td></tr>
+    </tbody>`;
+
+  $('summaryPart2Table').innerHTML = `
+    <thead><tr><th>Chỉ tiêu</th><th>Giá trị</th></tr></thead>
+    <tbody>
+      <tr><td>1. Vi phạm Điều lệnh CAND của lãnh đạo, chỉ huy</td><td>${s.leader_violation_count||0}</td></tr>
+      <tr><td>2. Kiểm tra chấp hành Điều lệnh CAND của lãnh đạo, chỉ huy</td><td>${s.leader_check_count||0}</td></tr>
+      <tr><td>3. Số cuộc giao ban được tổ chức</td><td>${s.meeting_count||0}</td></tr>
+      <tr><td>4. Số văn bản về công tác siết chặt kỷ luật, kỷ cương</td><td>${s.document_count||0}</td></tr>
+    </tbody>`;
+}
+
+async function loadTracking() {
+  const week = parseInt($('trackWeek').value, 10);
+  const year = parseInt($('trackYear').value, 10);
+  if (!week || !year) return;
+  showLoading('Đang tải...');
+  const { data: missing, error: e1 } = await supabase.rpc('get_units_missing', { p_week: week, p_year: year });
+  const { data: submitted, error: e2 } = await supabase.from('v_report_full').select('*').eq('reporting_week', week).eq('reporting_year', year);
+  hideLoading();
+  if (e1) showTopError('Lỗi tải đơn vị chưa nộp: ' + e1.message);
+  if (e2) showTopError('Lỗi tải đơn vị đã nộp: ' + e2.message);
+  const total = (missing?.length || 0) + (submitted?.length || 0);
+  $('trackStatGrid').innerHTML = [
+    ['TỔNG SỐ ĐƠN VỊ', total], ['ĐÃ NỘP', submitted?.length || 0], ['CHƯA NỘP', missing?.length || 0],
+  ].map(([lbl,val]) => `<div class="stat-box"><div class="lbl">${lbl}</div><div class="val">${val}</div></div>`).join('');
+
+  $('missingTable').innerHTML = `
+    <thead><tr><th>STT</th><th>Loại</th><th>Tỉnh/thành</th><th>Mã đơn vị</th><th>Tên đơn vị</th></tr></thead>
+    <tbody>${(missing||[]).map((u,i) => `<tr>
+      <td>${i+1}</td><td>${u.unit_type==='cuc'?'Cục':'CA tỉnh'}</td>
+      <td>${escapeHtml(u.province_name||'')}</td><td>${escapeHtml(u.unit_code)}</td><td style="text-align:left">${escapeHtml(u.unit_name)}</td>
+    </tr>`).join('') || '<tr><td colspan="5">Không có đơn vị nào chưa nộp 🎉</td></tr>'}</tbody>`;
+
+  $('submittedTable').innerHTML = `
+    <thead><tr><th>STT</th><th>Tỉnh/thành</th><th>Mã ĐV</th><th>Tên đơn vị</th><th>Trạng thái</th><th>Người báo cáo</th><th>Lượt KT</th><th>Vi phạm</th><th>VP LĐ</th></tr></thead>
+    <tbody>${(submitted||[]).map((r,i) => `<tr>
+      <td>${i+1}</td><td>${escapeHtml(r.province_name||'')}</td><td>${escapeHtml(r.unit_code)}</td>
+      <td style="text-align:left">${escapeHtml(r.unit_name)}</td><td>${statusLabel(r.status)}</td>
+      <td>${escapeHtml(r.reporter_name)}</td><td>${r.checks_total||0}</td>
+      <td>${(r.violation_tt||0)+(r.violation_cn||0)}</td><td>${r.leader_violation_count||0}</td>
+    </tr>`).join('') || '<tr><td colspan="9">Chưa có đơn vị nào nộp</td></tr>'}</tbody>`;
+}
+
+async function searchReports() {
+  const week = parseInt($('repSearchWeek').value, 10) || null;
+  const year = parseInt($('repSearchYear').value, 10) || null;
+  let q = supabase.from('v_report_full').select('*').order('unit_name');
+  if (week) q = q.eq('reporting_week', week);
+  if (year) q = q.eq('reporting_year', year);
+  const { data, error } = await q;
+  if (error) { showTopError('Lỗi tìm báo cáo: ' + error.message); return; }
+  $('reportsTable').innerHTML = `
+    <thead><tr><th>Mã BC</th><th>Đơn vị</th><th>Tuần/Năm</th><th>Trạng thái</th><th>Lượt KT</th><th>Vi phạm</th><th>Thao tác</th></tr></thead>
+    <tbody>${(data||[]).map(r => `<tr>
+      <td>${escapeHtml(r.report_code)}</td><td style="text-align:left">${escapeHtml(r.unit_name)}</td>
+      <td>${r.reporting_week}/${r.reporting_year}</td><td>${statusLabel(r.status)}</td>
+      <td>${r.checks_total||0}</td><td>${(r.violation_tt||0)+(r.violation_cn||0)}</td>
+      <td><button class="btn btn-sm btn-danger" data-del="${r.report_id}">Xóa</button></td>
+    </tr>`).join('') || '<tr><td colspan="7">Không tìm thấy</td></tr>'}</tbody>`;
+  document.querySelectorAll('[data-del]').forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm('Xóa báo cáo này?')) return;
+      const { error } = await supabase.from('reports').delete().eq('report_id', btn.dataset.del);
+      if (error) { alert('Lỗi: ' + error.message); return; }
+      searchReports();
+    };
+  });
+}
+
+function renderUnitsTable() {
+  $('unitsCount').textContent = unitsCache.length;
+  $('unitsTable').innerHTML = `
+    <thead><tr><th>STT</th><th>Mã</th><th>Tên đơn vị</th><th>Loại</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+    <tbody>${unitsCache.map((u,i) => `<tr>
+      <td>${i+1}</td><td>${escapeHtml(u.unit_code)}</td><td style="text-align:left">${escapeHtml(u.unit_name)}${u.is_owner?' <strong>(Chủ quản)</strong>':''}</td>
+      <td>${u.unit_type}</td><td>${u.active ? '🟢 Hoạt động' : '⚪ Vô hiệu hoá'}</td>
+      <td><button class="btn btn-sm btn-secondary" data-toggle="${u.unit_id}">${u.active?'Vô hiệu hoá':'Kích hoạt'}</button></td>
+    </tr>`).join('')}</tbody>`;
+  document.querySelectorAll('#unitsTable [data-toggle]').forEach(btn => {
+    btn.onclick = async () => {
+      const u = unitsCache.find(x => x.unit_id === btn.dataset.toggle);
+      const { error } = await supabase.from('units').update({ active: !u.active }).eq('unit_id', u.unit_id);
+      if (error) { alert('Lỗi: ' + error.message); return; }
+      await loadUnitsAndProvinces(); renderUnitsTable();
+    };
+  });
+}
+$('addUnitBtn').onclick = async () => {
+  const code = $('newUnitCode').value.trim();
+  const name = $('newUnitName').value.trim();
+  if (!code || !name) { alert('Nhập đủ mã và tên đơn vị.'); return; }
+  const { error } = await supabase.from('units').insert({ unit_code: code, unit_name: name, unit_type: 'khac', sort_order: unitsCache.length + 1 });
+  if (error) { alert('Lỗi: ' + error.message); return; }
+  $('newUnitCode').value = ''; $('newUnitName').value = '';
+  await loadUnitsAndProvinces(); renderUnitsTable();
+};
+
+function renderProvincesTable() {
+  $('provincesTable').innerHTML = `
+    <thead><tr><th>STT</th><th>Mã</th><th>Tên</th><th>Loại</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+    <tbody>${provincesCache.map((p,i) => `<tr>
+      <td>${i+1}</td><td>${escapeHtml(p.province_code)}</td><td style="text-align:left">${escapeHtml(p.province_name)}</td>
+      <td>${p.province_type==='thanh_pho_tw'?'Thành phố TW':'Tỉnh'}</td>
+      <td>${p.active ? '🟢 Hoạt động' : '⚪ Vô hiệu hoá'}</td>
+      <td><button class="btn btn-sm btn-secondary" data-toggle="${p.province_id}">${p.active?'Vô hiệu hoá':'Kích hoạt'}</button></td>
+    </tr>`).join('')}</tbody>`;
+  document.querySelectorAll('#provincesTable [data-toggle]').forEach(btn => {
+    btn.onclick = async () => {
+      const p = provincesCache.find(x => x.province_id === btn.dataset.toggle);
+      const { error } = await supabase.from('provinces').update({ active: !p.active }).eq('province_id', p.province_id);
+      if (error) { alert('Lỗi: ' + error.message); return; }
+      await loadUnitsAndProvinces(); renderProvincesTable();
+    };
+  });
+}
+
+async function loadSettingsForm() {
+  const { data: s, error } = await supabase.from('system_settings').select('*').limit(1).single();
+  if (error) { showTopError('Lỗi tải cấu hình: ' + error.message); return; }
+  if (!s) return;
+  $('cfgSystemName').value = s.system_name;
+  $('cfgProgramNumber').value = s.program_number;
+  $('cfgProgramDate').value = s.program_date;
+  $('cfgProgramTitle').value = s.program_title;
+  $('cfgOwnerCode').value = s.owner_unit_code;
+  $('cfgOwnerName').value = s.owner_unit_name;
+  $('cfgStatus').value = s.system_status;
+}
+$('saveSettingsBtn').onclick = async () => {
+  const { data: existing } = await supabase.from('system_settings').select('id').limit(1).single();
+  const payload = {
+    system_name: $('cfgSystemName').value.trim(),
+    program_number: $('cfgProgramNumber').value.trim(),
+    program_date: $('cfgProgramDate').value,
+    program_title: $('cfgProgramTitle').value.trim(),
+    owner_unit_code: $('cfgOwnerCode').value.trim(),
+    owner_unit_name: $('cfgOwnerName').value.trim(),
+    system_status: $('cfgStatus').value,
+  };
+  const { error } = await supabase.from('system_settings').update(payload).eq('id', existing.id);
+  if (error) { msg($('settingsMsg'), 'Lỗi: ' + error.message, 'error'); return; }
+  await supabase.from('audit_logs').insert({ action: 'CHANGE_SETTING', new_data: payload });
+  msg($('settingsMsg'), 'Đã lưu cấu hình.', 'success');
+};
+
+async function loadAudit() {
+  const { data, error } = await supabase.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(300);
+  if (error) { showTopError('Lỗi tải audit log: ' + error.message); return; }
+  $('auditTable').innerHTML = `
+    <thead><tr><th>Thời gian</th><th>Hành động</th><th>Report ID</th></tr></thead>
+    <tbody>${(data||[]).map(a => `<tr>
+      <td>${new Date(a.created_at).toLocaleString('vi-VN')}</td><td>${a.action}</td>
+      <td style="font-size:0.7rem">${a.report_id||''}</td>
+    </tr>`).join('')}</tbody>`;
+}
+
+$('exportExcelBtn').onclick = async () => {
+  alert('Xuất Excel cần thư viện SheetJS — mở file bằng trình duyệt có kết nối Internet để chức năng này tải thư viện.');
+  if (typeof XLSX === 'undefined') {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  const from = $('filterFrom').value, to = $('filterTo').value;
+  showLoading('Đang xuất Excel...');
+  try {
+    const { data: sum } = await supabase.rpc('get_summary_period', { p_from: from, p_to: to });
+    const { data: full } = await supabase.from('v_report_full').select('*').gte('week_start_date', from).lte('week_end_date', to);
+    const iso = getISOWeek(new Date(to));
+    const { data: missing } = await supabase.rpc('get_units_missing', { p_week: iso.week, p_year: iso.year });
+
+    const wb = XLSX.utils.book_new();
+    const s = (sum && sum[0]) || {};
+    const wsSummary = XLSX.utils.json_to_sheet([{
+      'Từ ngày': from, 'Đến ngày': to, 'Tổng số báo cáo': s.total_reports||0,
+      'Lượt KT chuyên trách': s.checks_full_time||0, 'Lượt KT bán chuyên trách': s.checks_part_time||0, 'Tổng lượt KT': s.checks_total||0,
+      'Vi phạm TT': s.violation_tt||0, 'Vi phạm CN': s.violation_cn||0,
+      'VP Cấp Cục': s.violation_cap_cuc||0, 'VP Cấp phòng': s.violation_cap_phong||0,
+      'VP Cấp đội/xã': s.violation_cap_doi_xa||0, 'VP Cán bộ': s.violation_can_bo||0,
+      'Phê bình TT': s.phe_binh_tt||0, 'Phê bình CN': s.phe_binh_cn||0,
+      'Hạ 1 bậc DH TT': s.ha1_danh_hieu_tt||0, 'Hạ 1 bậc DH CN': s.ha1_danh_hieu_cn||0,
+      'Hạ 2 bậc DH TT': s.ha2_danh_hieu_tt||0, 'Hạ 2 bậc DH CN': s.ha2_danh_hieu_cn||0,
+      'Hạ 1 bậc XL TT': s.ha1_xeploai_tt||0, 'Hạ 1 bậc XL CN': s.ha1_xeploai_cn||0,
+      'Hạ 2 bậc XL TT': s.ha2_xeploai_tt||0, 'Hạ 2 bậc XL CN': s.ha2_xeploai_cn||0,
+      'Hình thức kỷ luật': s.hinh_thuc_ky_luat||0,
+      'VP lãnh đạo': s.leader_violation_count||0, 'KT lãnh đạo': s.leader_check_count||0,
+      'Số giao ban': s.meeting_count||0, 'Số văn bản': s.document_count||0,
+    }]);
+    XLSX.utils.book_append_sheet(wb, wsSummary, 'TỔNG HỢP');
+
+    const wsDetail = XLSX.utils.json_to_sheet((full||[]).map(r => ({
+      'Mã BC': r.report_code, 'Đơn vị': r.unit_name, 'Mã ĐV': r.unit_code, 'Tỉnh/thành': r.province_name,
+      'Tuần': r.reporting_week, 'Năm': r.reporting_year, 'Trạng thái': r.status,
+      'Người báo cáo': r.reporter_name, 'SĐT': r.reporter_phone,
+      'Lượt KT chuyên trách': r.checks_full_time, 'Lượt KT bán CT': r.checks_part_time, 'Tổng lượt KT': r.checks_total,
+      'VP TT': r.violation_tt, 'VP CN': r.violation_cn,
+      'VP lãnh đạo': r.leader_violation_count, 'KT lãnh đạo': r.leader_check_count,
+      'Giao ban': r.meeting_count, 'Văn bản': r.document_count,
+    })));
+    XLSX.utils.book_append_sheet(wb, wsDetail, 'CHI TIẾT ĐƠN VỊ');
+
+    const wsMissing = XLSX.utils.json_to_sheet((missing||[]).map(u => ({
+      'Mã đơn vị': u.unit_code, 'Tên đơn vị': u.unit_name, 'Loại': u.unit_type, 'Tỉnh/thành': u.province_name || ''
+    })));
+    XLSX.utils.book_append_sheet(wb, wsMissing, 'ĐƠN VỊ CHƯA NỘP');
+
+    const wsPart1 = XLSX.utils.json_to_sheet((full||[]).map(r => ({
+      'Đơn vị': r.unit_name, 'Tuần/Năm': `${r.reporting_week}/${r.reporting_year}`,
+      'Chuyên trách': r.checks_full_time, 'Bán chuyên trách': r.checks_part_time,
+      'TT': r.violation_tt, 'CN': r.violation_cn,
+      'Cấp Cục': r.violation_cap_cuc, 'Cấp phòng': r.violation_cap_phong,
+      'Cấp đội/xã': r.violation_cap_doi_xa, 'Cán bộ': r.violation_can_bo,
+      'Phê bình TT': r.phe_binh_tt, 'Phê bình CN': r.phe_binh_cn,
+      'Hạ 1 DH TT': r.ha1_danh_hieu_tt, 'Hạ 1 DH CN': r.ha1_danh_hieu_cn,
+      'Hạ 2 DH TT': r.ha2_danh_hieu_tt, 'Hạ 2 DH CN': r.ha2_danh_hieu_cn,
+      'Hạ 1 XL TT': r.ha1_xeploai_tt, 'Hạ 1 XL CN': r.ha1_xeploai_cn,
+      'Hạ 2 XL TT': r.ha2_xeploai_tt, 'Hạ 2 XL CN': r.ha2_xeploai_cn,
+      'Kỷ luật': r.hinh_thuc_ky_luat,
+    })));
+    XLSX.utils.book_append_sheet(wb, wsPart1, 'PHẦN 1 - ĐIỀU LỆNH');
+
+    const wsPart2 = XLSX.utils.json_to_sheet((full||[]).map(r => ({
+      'Đơn vị': r.unit_name, 'Tuần/Năm': `${r.reporting_week}/${r.reporting_year}`,
+      'VP lãnh đạo': r.leader_violation_count, 'KT lãnh đạo': r.leader_check_count,
+      'Giao ban': r.meeting_count, 'Văn bản': r.document_count,
+    })));
+    XLSX.utils.book_append_sheet(wb, wsPart2, 'PHẦN 2 - NÊU GƯƠNG');
+
+    XLSX.writeFile(wb, `Bao_cao_HTBC_X03_${from}_${to}.xlsx`);
+    hideLoading();
+  } catch (e) {
+    hideLoading();
+    alert('Lỗi xuất Excel: ' + e.message);
+  }
+};
+
+$('applyFilterBtn').onclick = loadDashboard;
+$('trackLoadBtn').onclick = loadTracking;
+$('repSearchBtn').onclick = searchReports;
+
+function initAdminApp() {
+  const iso = getISOWeek(new Date());
+  $('trackWeek').value = iso.week; $('trackYear').value = iso.year;
+  loadUnitsAndProvinces().then(function() {
+    setQuickFilter('period');
+    loadDashboard();
+    loadSettingsForm();
+  }).catch(function(e) {
+    showTopError('LỖI KHỞI TẠO DASHBOARD: ' + (e.message || e));
+    console.error(e);
+  });
+}
+
+if (sessionStorage.getItem('htbc_admin_ok') === '1' && supabase) {
+  switchView('admin');
+  showAdminApp();
+}
+</script>
+</body>
+</html>
